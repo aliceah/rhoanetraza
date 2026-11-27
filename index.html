@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hello, World | My First Deployed Site</title>
+  <meta name="description" content="A simple site built with HTML, CSS, and JavaScript and deployed to the web.">
+  <style>
+    :root {
+      --bg: #fff7fb;
+      --surface: #ffffff;
+      --text: #4a2940;
+      --muted: #92708a;
+      --accent: #ec6fa7;
+      --accent-hover: #df5797;
+      --accent-soft: rgba(236, 111, 167, 0.14);
+      --accent-text: #ffffff;
+      --line: #f3d9e7;
+      --shadow: 0 14px 34px -12px rgba(166, 76, 128, 0.24);
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #24131e;
+      --surface: #35202d;
+      --text: #fff2f8;
+      --muted: #d7aec8;
+      --accent: #ff86ba;
+      --accent-hover: #ffa4ca;
+      --accent-soft: rgba(255, 134, 186, 0.16);
+      --accent-text: #3a1830;
+      --line: #59384d;
+      --shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 10% 20%, var(--accent-soft), transparent 22rem),
+        radial-gradient(circle at 90% 70%, rgba(196, 181, 253, 0.12), transparent 20rem),
+        var(--bg);
+      color: var(--text);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle top ambient glow */
+    .background-glow {
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(8px);
+    }
+
+    .top, main, footer {
+      max-width: 52rem;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Header */
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft), 0 0 14px var(--accent);
+    }
+
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.45rem 0.7rem;
+      font-weight: 600;
+    }
+
+    .switch-track {
+      display: inline-flex;
+      align-items: center;
+      width: 2.45rem;
+      height: 1.4rem;
+      padding: 0.15rem;
+      border-radius: 999px;
+      background: var(--line);
+      transition: background-color 0.15s ease;
+    }
+
+    .switch-thumb {
+      width: 1.1rem;
+      height: 1.1rem;
+      border-radius: 50%;
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .theme-toggle[aria-checked="true"] .switch-track {
+      background: var(--accent);
+    }
+
+    .theme-toggle[aria-checked="true"] .switch-thumb {
+      transform: translateX(1.05rem);
+    }
+
+    /* Buttons */
+    button {
+      font: inherit;
+      cursor: pointer;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.45rem 0.95rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid rgba(236, 111, 167, 0.18);
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      margin: 0 0 1.25rem;
+      max-width: 19ch;
+      color: var(--text);
+      text-shadow: 0 2px 24px var(--accent-soft);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 52ch;
+      margin: 0 0 2.25rem;
+    }
+
+    /* Counter Card */
+    .counter-card {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.85rem 1.15rem;
+      border-radius: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .counter-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-icon {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      font-size: 1.35rem;
+      font-weight: 600;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      box-shadow: 0 8px 18px -8px var(--accent);
+    }
+
+    .btn-icon:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .counter-controls output {
+      min-width: 3ch;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.12s ease;
+    }
+
+    .counter-controls output.bump {
+      transform: scale(1.18);
+    }
+
+    .btn-reset {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: transparent;
+      padding: 0.4rem 0.75rem;
+    }
+
+    .btn-reset:hover {
+      color: var(--text);
+    }
+
+    /* Stack Section & Cards */
+    .stack {
+      border-top: 1px solid var(--line);
+      padding: 3rem 0 4rem;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      letter-spacing: -0.015em;
+      margin: 0 0 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 1.35rem;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Mini games */
+    .games {
+      border-top: 1px solid var(--line);
+      padding: 3rem 0 4rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      margin: -1rem 0 1.5rem;
+    }
+
+    .game-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .game-card h3,
+    .game-card p {
+      margin: 0;
+    }
+
+    .game-card .card-tag {
+      margin-bottom: -0.75rem;
+    }
+
+    .game-status {
+      min-height: 3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .quiz-options button,
+    .game-action {
+      border-radius: 0.85rem;
+      text-align: left;
+    }
+
+    .quiz-options button.is-correct {
+      border-color: #3a9b70;
+      background: rgba(58, 155, 112, 0.12);
+    }
+
+    .quiz-options button.is-wrong {
+      border-color: #d65b69;
+      background: rgba(214, 91, 105, 0.12);
+    }
+
+    .game-action {
+      align-self: flex-start;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .game-action:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    /* Footer */
+    footer {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding-top: 1.5rem;
+      padding-bottom: 2.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body, button, .card, output, .switch-track, .switch-thumb {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .counter-card {
+        gap: 0.6rem;
+        padding: 0.7rem;
+      }
+
+      .counter-controls {
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background-glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="logo">
+      <span class="status-dot"></span>
+      <span>my-first-site</span>
+    </div>
+    <button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-checked="false" aria-label="Dark mode">
+      <span>Dark mode</span>
+      <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span id="greeting" class="badge">Hello!</span>
+      <h1>I built this page with HTML, CSS, and JavaScript.</h1>
+      <p class="lead">It is now live on the public internet. Try the counter, then test your web and technology knowledge in the quiz below.</p>
+      
+      <div class="counter-card">
+        <div class="counter-controls">
+          <button id="minus" class="btn-icon" type="button" aria-label="Decrease">−</button>
+          <output id="count" aria-live="polite">0</output>
+          <button id="plus" class="btn-icon" type="button" aria-label="Increase">+</button>
+        </div>
+        <button id="reset" class="btn-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="games">
+      <h2>Test your web knowledge</h2>
+      <p class="section-intro">Answer five quick questions about web systems and technology.</p>
+      <div class="grid">
+        <article class="card game-card" aria-labelledby="quiz-title">
+          <div class="card-tag">Web quiz</div>
+          <h3 id="quiz-title">Web &amp; technology</h3>
+          <button id="quiz-start" class="game-action" type="button">Start quiz</button>
+          <div id="quiz-content" hidden>
+            <p id="quiz-progress">Question 1 of 5</p>
+            <div id="quiz-question" class="game-status" aria-live="polite" tabindex="-1"></div>
+            <div id="quiz-options" class="quiz-options"></div>
+            <p id="quiz-feedback" class="game-status" aria-live="polite"></p>
+            <button id="quiz-next" class="game-action" type="button" hidden>Next question</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="stack">
+      <h2>What this site uses</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="card-tag">Structure</div>
+          <h3>HTML</h3>
+          <p>Defines the semantic layout: header, hero section, interactive cards, and footer.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">Styling</div>
+          <h3>CSS</h3>
+          <p>Sets the responsive grid, custom properties, hover states, and light/dark themes.</p>
+        </article>
+        <article class="card">
+          <div class="card-tag">Interactivity</div>
+          <h3>JavaScript</h3>
+          <p>Powers the time-based greeting, stateful counter, and persistent theme toggle.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Last updated <span id="year"></span>. Hosted on a static hosting platform.</p>
+  </footer>
+
+  <script>
+    // 1. Greeting based on visitor's local time
+    const hour = new Date().getHours();
+    const part = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    document.getElementById("greeting").textContent = `${part}!`;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // 2. Interactive Counter with Reset & Micro-animation
+    let count = 0;
+    const out = document.getElementById("count");
+
+    function updateCounter(newValue) {
+      count = newValue;
+      out.textContent = count;
+      
+      // Trigger a quick scale pop on number change
+      out.classList.remove("bump");
+      void out.offsetWidth; // Forces browser reflow so animation restarts cleanly
+      out.classList.add("bump");
+      setTimeout(() => out.classList.remove("bump"), 120);
+    }
+
+    document.getElementById("plus").addEventListener("click", () => updateCounter(count + 1));
+    document.getElementById("minus").addEventListener("click", () => updateCounter(count - 1));
+    document.getElementById("reset").addEventListener("click", () => updateCounter(0));
+
+    // 3. Theme Toggle with LocalStorage Persistence
+    const root = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      localStorage.setItem("site-theme", theme);
+      const dark = theme === "dark";
+      toggle.setAttribute("aria-checked", String(dark));
+    }
+
+    // Check saved preference first, otherwise fall back to OS preference
+    const savedTheme = localStorage.getItem("site-theme");
+    const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    setTheme(savedTheme || (systemDark ? "dark" : "light"));
+
+    toggle.addEventListener("click", () => {
+      setTheme(root.dataset.theme === "dark" ? "light" : "dark");
+    });
+
+    // 4. Multiple-choice quiz
+    const quizQuestions = [
+      { question: "Which language is used to structure content on a web page?", choices: ["CSS", "HTML", "SQL"], answer: 1 },
+      { question: "What is CSS mainly used for?", choices: ["Styling a page", "Storing passwords", "Sending email"], answer: 0 },
+      { question: "What does JavaScript commonly add to a website?", choices: ["Internet access", "A domain name", "Interactivity"], answer: 2 },
+      { question: "What does HTTP help a browser and web server do?", choices: ["Compress images", "Exchange web requests and responses", "Design page layouts"], answer: 1 },
+      { question: "What does a URL identify?", choices: ["A programming language", "The address of a web resource", "A computer's processor"], answer: 1 }
+    ];
+    const quizProgress = document.getElementById("quiz-progress");
+    const quizQuestion = document.getElementById("quiz-question");
+    const quizOptions = document.getElementById("quiz-options");
+    const quizFeedback = document.getElementById("quiz-feedback");
+    const quizNext = document.getElementById("quiz-next");
+    const quizStart = document.getElementById("quiz-start");
+    const quizContent = document.getElementById("quiz-content");
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizComplete = false;
+
+    function renderQuiz() {
+      const current = quizQuestions[quizIndex];
+      quizProgress.textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+      quizQuestion.textContent = current.question;
+      quizFeedback.textContent = "";
+      quizOptions.replaceChildren();
+      current.choices.forEach((choice, index) => {
+        const option = document.createElement("button");
+        option.type = "button";
+        option.textContent = choice;
+        option.addEventListener("click", () => {
+          const correct = index === current.answer;
+          if (correct) quizScore += 1;
+          Array.from(quizOptions.children).forEach((button, buttonIndex) => {
+            button.disabled = true;
+            if (buttonIndex === current.answer) button.classList.add("is-correct");
+            else if (buttonIndex === index) button.classList.add("is-wrong");
+          });
+          quizFeedback.textContent = correct ? "Correct! Nice one." : `Not quite — the answer is ${current.choices[current.answer]}.`;
+          quizNext.hidden = false;
+          quizNext.textContent = quizIndex === quizQuestions.length - 1 ? "See your score" : "Next question";
+        });
+        quizOptions.appendChild(option);
+      });
+      quizNext.hidden = true;
+    }
+
+    quizNext.addEventListener("click", () => {
+      if (quizComplete) {
+        quizIndex = 0;
+        quizScore = 0;
+        quizComplete = false;
+        renderQuiz();
+        return;
+      }
+      if (quizIndex < quizQuestions.length - 1) {
+        quizIndex += 1;
+        renderQuiz();
+        return;
+      }
+      quizProgress.textContent = "Quiz complete";
+      quizQuestion.textContent = `You scored ${quizScore} out of ${quizQuestions.length}.`;
+      quizOptions.replaceChildren();
+      quizFeedback.textContent = quizScore === quizQuestions.length ? "Perfect score! You're a trivia star." : "Want another go?";
+      quizNext.textContent = "Play again";
+      quizNext.hidden = false;
+      quizComplete = true;
+    });
+
+    quizStart.addEventListener("click", () => {
+      quizStart.hidden = true;
+      quizContent.hidden = false;
+      renderQuiz();
+      quizQuestion.focus();
+    });
+  </script>
+</body>
+</html>
